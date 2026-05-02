@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TONEOWORLD ENGINEERING – Solar, Inverters &amp; Metal Works Nigeria</title>
+<meta name="description" content="Solar panels, inverter systems, and metal works. Alaba Lagos, Awka Anambra. Nationwide and international service. Call +2348067503812">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ── RESET ── */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-family:'Inter',sans-serif;color:#0F1624;background:#fff;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+
+/* ── TOKENS ── */
+:root{
+  --ink:#0F1624;--ink2:#1C2536;--mid:#546075;--muted:#8A9BB0;
+  --border:#E2E8F2;--surf:#F5F7FB;
+  --red:#C41010;--navy:#0A2A6E;--navy2:#183A8C;
+  --blue:#1A5FBF;--blue-lt:#5B9CE8;
+  --green:#16A34A;--wa:#25D366;
+}
+
+/* ── NAV ── */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  height:60px;padding:0 24px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(15,22,36,0.97);
+  border-bottom:1px solid rgba(255,255,255,0.07);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+}
+.nav-brand{display:flex;align-items:center;gap:10px;flex-shrink:0;min-width:0}
+.nav-brand img{width:34px;height:34px;object-fit:contain;border-radius:4px;flex-shrink:0}
+.nav-brand-name{
+  font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;
+  color:#fff;letter-spacing:1.5px;line-height:1;white-space:nowrap;
+}
+.nav-brand-name span{color:var(--blue-lt)}
+.nav-brand-tag{
+  font-family:'Barlow Condensed',sans-serif;font-size:8px;font-weight:600;
+  color:var(--muted);letter-spacing:3px;text-transform:uppercase;margin-top:2px;
+}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none}
+.nav-links a{
+  font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;
+  color:rgba(255,255,255,0.55);letter-spacing:1.5px;text-transform:uppercase;transition:color .2s;
+}
+.nav-links a:hover{color:#fff}
+.nav-links .nav-quote{
+  background:var(--red);color:#fff!important;
+  padding:8px 16px;border-radius:5px;
+}
+.nav-hamburger{
+  display:none;flex-direction:column;justify-content:center;gap:5px;
+  background:none;border:none;cursor:pointer;padding:8px;flex-shrink:0;
+}
+.nav-hamburger span{display:block;width:22px;height:2px;background:rgba(255,255,255,0.8);border-radius:2px}
+.nav-drawer{
+  display:none;flex-direction:column;
+  position:fixed;top:60px;left:0;right:0;z-index:999;
+  background:#0F1624;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.nav-drawer.is-open{display:flex}
+.nav-drawer a{
+  font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;
+  color:rgba(255,255,255,0.75);letter-spacing:2px;text-transform:uppercase;
+  padding:16px 24px;border-bottom:1px solid rgba(255,255,255,0.05);display:block;
+}
+.nav-drawer .drawer-cta{
+  background:var(--red);color:#fff;text-align:center;border:none;padding:18px 24px;
+}
+
+/* ── HERO ── */
+.hero{
+  background:var(--ink);
+  padding:80px 24px 64px;
+  min-height:100svh;
+  display:flex;align-items:center;
+  position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+.hero-glow{
+  position:absolute;top:-200px;right:-100px;
+  width:550px;height:550px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(26,95,191,0.16) 0%,transparent 65%);
+}
+.hero-layout{
+  max-width:1080px;margin:0 auto;width:100%;
+  display:grid;grid-template-columns:1fr 300px;gap:56px;align-items:center;
+  position:relative;z-index:1;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(91,156,232,0.1);border:1px solid rgba(91,156,232,0.2);
+  border-radius:100px;padding:6px 14px;margin-bottom:20px;
+  font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;
+  color:var(--blue-lt);letter-spacing:2px;text-transform:uppercase;
+}
+.hero-h1{
+  font-family:'Playfair Display',serif;font-weight:900;color:#fff;
+  font-size:52px;line-height:1.1;margin-bottom:18px;
+}
+.hero-h1 em{color:var(--blue-lt);font-style:italic}
+.hero-p{
+  font-size:16px;font-weight:300;
+  color:rgba(255,255,255,0.52);line-height:1.8;
+  max-width:480px;margin-bottom:30px;
+}
+.hero-btns{display:flex;gap:12px;margin-bottom:36px}
+.btn-red{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--red);color:#fff;
+  font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;
+  padding:14px 22px;border-radius:7px;
+  box-shadow:0 3px 16px rgba(196,16,16,0.38);
+  transition:opacity .2s;white-space:nowrap;
+}
+.btn-outline{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.82);
+  font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;
+  padding:14px 20px;border-radius:7px;border:1px solid rgba(255,255,255,0.15);
+  transition:background .2s;white-space:nowrap;
+}
+.hero-rule{height:1px;background:rgba(255,255,255,0.08);margin-bottom:30px}
+.hero-stats{display:flex;gap:36px}
+.hs-num{font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:#fff;line-height:1}
+.hs-lbl{font-size:10px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-top:4px}
+/* Logo panel — desktop only */
+.hero-logo-panel{display:flex;align-items:center;justify-content:center}
+.hero-logo-wrap{
+  position:relative;width:240px;height:240px;
+  display:flex;align-items:center;justify-content:center;
+}
+.hero-logo-wrap::before{
+  content:'';position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle,rgba(26,95,191,0.12) 0%,transparent 70%);
+}
+.hero-logo-wrap img{
+  width:190px;height:190px;object-fit:contain;position:relative;z-index:1;
+  filter:drop-shadow(0 14px 40px rgba(196,16,16,0.45)) drop-shadow(0 4px 12px rgba(0,0,0,0.5));
+  animation:float 5s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.ring{position:absolute;border-radius:50%;border:1px solid rgba(91,156,232,0.1);animation:spin 24s linear infinite}
+.ring-1{width:220px;height:220px}
+.ring-2{width:265px;height:265px;border-color:rgba(196,16,16,0.07);animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── TRUST STRIP ── */
+.strip{
+  background:var(--navy);border-top:2px solid var(--red);
+  padding:14px 24px;
+  display:flex;align-items:center;justify-content:center;
+  gap:24px;flex-wrap:wrap;
+}
+.strip-item{
+  display:flex;align-items:center;gap:7px;
+  font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;
+  color:rgba(255,255,255,0.65);letter-spacing:1.5px;text-transform:uppercase;
+  white-space:nowrap;
+}
+.strip-dot{width:4px;height:4px;border-radius:50%;background:var(--blue-lt);flex-shrink:0}
+
+/* ── SECTION SHARED ── */
+.section{padding:80px 24px}
+.section-inner{max-width:1080px;margin:0 auto;width:100%}
+.sec-label{
+  font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;
+  letter-spacing:4px;text-transform:uppercase;margin-bottom:10px;
+}
+.sec-label-blue{color:var(--blue)}
+.sec-label-lt{color:var(--blue-lt)}
+.sec-h2{
+  font-family:'Playfair Display',serif;
+  font-size:38px;font-weight:900;line-height:1.18;
+}
+.sec-p{font-size:15px;font-weight:300;line-height:1.76;margin-top:12px}
+.sec-hd{margin-bottom:48px}
+
+/* ── SERVICES ── */
+.srv-section{background:var(--surf)}
+.srv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.srv-card{
+  background:#fff;border-radius:14px;border:1px solid var(--border);
+  padding:28px 22px;position:relative;overflow:hidden;
+  transition:transform .3s,box-shadow .3s,border-color .3s;
+}
+.srv-card:hover{transform:translateY(-4px);box-shadow:0 18px 48px rgba(15,22,36,0.09);border-color:rgba(26,95,191,0.22)}
+.srv-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:0;transition:height .3s}
+.srv-card:hover::after{height:3px}
+.srv-card-solar::after{background:linear-gradient(90deg,#D4900A,#F0B429)}
+.srv-card-inv::after{background:linear-gradient(90deg,var(--navy),var(--blue))}
+.srv-card-metal::after{background:linear-gradient(90deg,#4A5568,#718096)}
+.srv-n{
+  position:absolute;top:12px;right:16px;
+  font-family:'Playfair Display',serif;font-size:60px;font-weight:900;
+  color:rgba(15,22,36,0.035);line-height:1;user-select:none;
+}
+.srv-icon{
+  width:52px;height:52px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;margin-bottom:18px;
+}
+.srv-icon-solar{background:#FFF9EC;border:1px solid #FDDFA0}
+.srv-icon-inv{background:#EBF1FF;border:1px solid #BFCFFF}
+.srv-icon-metal{background:#F0F2F6;border:1px solid #D4D8E0}
+.srv-title{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.srv-body{font-size:13.5px;color:var(--mid);line-height:1.72;margin-bottom:16px}
+.srv-list{list-style:none;display:flex;flex-direction:column;gap:7px}
+.srv-list li{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:#3A4D62;font-weight:500}
+.srv-list li::before{
+  content:'';width:16px;height:16px;flex-shrink:0;margin-top:2px;border-radius:50%;
+  background:rgba(22,163,74,0.12) url("data:image/svg+xml,%3Csvg viewBox='0 0 10 10' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 5l2 2 4-4' stroke='%2316A34A' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/9px no-repeat;
+  border:1px solid rgba(22,163,74,0.25);
+}
+
+/* ── WHY US ── */
+.why-section{background:var(--ink2)}
+.why-section .sec-h2{color:#fff}
+.why-section .sec-p{color:rgba(255,255,255,0.48)}
+.why-layout{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.why-pts{margin-top:28px;display:flex;flex-direction:column;gap:18px}
+.why-pt{display:flex;align-items:flex-start;gap:13px}
+.why-pt-icon{
+  width:42px;height:42px;border-radius:9px;flex-shrink:0;
+  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.09);
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+}
+.why-pt-title{font-size:14px;font-weight:600;color:#fff;margin-bottom:2px}
+.why-pt-body{font-size:13px;font-weight:300;color:rgba(255,255,255,0.48);line-height:1.6}
+.stat-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat-card{
+  background:rgba(255,255,255,0.04);border-radius:12px;
+  border:1px solid rgba(255,255,255,0.08);
+  padding:22px 16px;text-align:center;transition:background .3s;
+}
+.stat-card.full{grid-column:1/-1}
+.stat-card:nth-child(1){border-top:2px solid var(--red)}
+.stat-card:nth-child(2){border-top:2px solid var(--blue)}
+.stat-card:nth-child(3){border-top:2px solid var(--green)}
+.stat-card:nth-child(4){border-top:2px solid #D4900A}
+.stat-card.full{border-top:2px solid rgba(255,255,255,0.1)}
+.sc-num{font-family:'Playfair Display',serif;font-size:34px;font-weight:900;color:#fff;line-height:1}
+.sc-num.sm{font-size:17px;line-height:1.5}
+.sc-lbl{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:600;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:5px}
+
+/* ── COVERAGE ── */
+.cov-section{background:#fff}
+.cov-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.cov-card{
+  border-radius:13px;padding:26px 18px;text-align:center;
+  border:1px solid var(--border);background:#fff;
+  transition:transform .3s,box-shadow .3s;
+}
+.cov-card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(15,22,36,0.08)}
+.cov-card.primary-loc{background:linear-gradient(145deg,var(--navy),var(--navy2));border:none}
+.cov-card.primary-loc:hover{box-shadow:0 12px 36px rgba(10,42,110,0.3)}
+.cov-card.primary-loc .cov-name{color:#fff}
+.cov-card.primary-loc .cov-tag{color:var(--blue-lt)}
+.cov-flag{font-size:30px;margin-bottom:10px;line-height:1;display:block}
+.cov-name{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--ink);margin-bottom:5px}
+.cov-tag{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue)}
+
+/* ── CONTACT ── */
+.contact-section{background:var(--ink)}
+.contact-section .sec-h2{color:#fff}
+.contact-section .sec-p{color:rgba(255,255,255,0.48)}
+.contact-glow{
+  position:absolute;top:-80px;right:-80px;
+  width:440px;height:440px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(26,95,191,0.1) 0%,transparent 65%);
+}
+.contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start;position:relative}
+.contact-items{margin-top:28px;display:flex;flex-direction:column;gap:16px}
+.ci{display:flex;align-items:center;gap:13px}
+.ci-icon{
+  width:42px;height:42px;border-radius:9px;flex-shrink:0;
+  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.09);
+  display:flex;align-items:center;justify-content:center;font-size:17px;
+}
+.ci-lbl{font-size:10.5px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px}
+.ci-val{font-size:15px;font-weight:500;color:#fff;margin-top:2px}
+.ci-val a{color:var(--blue-lt)}
+.c-card{
+  background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);
+  border-radius:16px;padding:28px 22px;
+}
+.c-card-logo{width:56px;height:56px;object-fit:contain;margin:0 auto 14px;filter:drop-shadow(0 4px 12px rgba(196,16,16,0.45))}
+.c-card-eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:600;color:var(--muted);letter-spacing:3px;text-transform:uppercase;text-align:center;margin-bottom:6px}
+.c-card-phone{font-family:'Playfair Display',serif;font-size:26px;font-weight:900;color:#fff;text-align:center;line-height:1;margin-bottom:10px}
+.c-card-phone a{color:inherit}
+.avail-pill{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  background:rgba(22,163,74,0.1);border:1px solid rgba(22,163,74,0.22);
+  border-radius:100px;padding:5px 13px;margin-bottom:18px;
+  font-size:11px;font-weight:600;color:var(--green);letter-spacing:1px;
+}
+.pulse{width:5px;height:5px;border-radius:50%;background:var(--green);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+.btn-wa{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--wa);color:#fff;
+  font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;
+  padding:14px;border-radius:8px;margin-bottom:9px;transition:opacity .2s;
+}
+.btn-call{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.82);
+  border:1px solid rgba(255,255,255,0.13);
+  font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:600;
+  letter-spacing:1.5px;text-transform:uppercase;
+  padding:14px;border-radius:8px;transition:background .2s;
+}
+
+/* ── FOOTER ── */
+footer{background:#060D1A;border-top:1px solid rgba(255,255,255,0.06);padding:32px 24px 20px}
+.foot-top{
+  max-width:1080px;margin:0 auto;
+  display:flex;align-items:flex-start;justify-content:space-between;
+  flex-wrap:wrap;gap:16px;
+  padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,0.05);margin-bottom:18px;
+}
+.foot-brand{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+.foot-brand img{width:28px;height:28px;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(196,16,16,0.4))}
+.foot-brand-name{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;color:#fff;letter-spacing:2px}
+.foot-brand-name span{color:var(--blue-lt)}
+.foot-tagline{font-size:12px;color:rgba(255,255,255,0.22);line-height:1.65}
+.foot-nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.foot-nav a{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:600;color:rgba(255,255,255,0.28);letter-spacing:1.5px;text-transform:uppercase;transition:color .2s}
+.foot-nav a:hover{color:rgba(255,255,255,0.7)}
+.foot-copy{font-size:11px;color:rgba(255,255,255,0.14);text-align:center;line-height:1.7}
+
+/* ── FAB ── */
+.fab-wa{
+  position:fixed;bottom:20px;right:16px;z-index:9000;
+  width:52px;height:52px;border-radius:50%;
+  background:var(--wa);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 18px rgba(37,211,102,0.45);
+  animation:wapulse 3s infinite;
+}
+@keyframes wapulse{0%,100%{box-shadow:0 4px 18px rgba(37,211,102,0.45)}50%{box-shadow:0 4px 32px rgba(37,211,102,0.7)}}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+.reveal-d1{transition-delay:.1s}
+.reveal-d2{transition-delay:.2s}
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+   Strategy: desktop-first, progressively
+   simplify layout as viewport narrows.
+   Every breakpoint is self-contained — 
+   no rule depends on a previous override.
+══════════════════════════════════════ */
+
+/* LARGE TABLET — 2-col hero still fine, start collapsing others */
+@media(max-width:1000px){
+  .srv-grid{grid-template-columns:1fr 1fr}
+  .cov-grid{grid-template-columns:1fr 1fr}
+}
+
+/* TABLET — single column hero, hide logo panel */
+@media(max-width:768px){
+  .nav{height:56px}
+  .nav-links{display:none}
+  .nav-hamburger{display:flex}
+  .nav-drawer{top:56px}
+
+  .hero{padding:74px 24px 52px;min-height:auto;align-items:flex-start}
+  .hero-layout{grid-template-columns:1fr;gap:0}
+  .hero-logo-panel{display:none}
+  .hero-h1{font-size:38px}
+  .hero-p{max-width:100%}
+
+  .section{padding:64px 24px}
+  .sec-h2{font-size:30px}
+
+  .srv-grid{grid-template-columns:1fr}
+  .why-layout{grid-template-columns:1fr;gap:40px}
+  .cov-grid{grid-template-columns:1fr 1fr}
+  .contact-layout{grid-template-columns:1fr;gap:36px}
+
+  .foot-top{flex-direction:column;gap:14px}
+}
+
+/* MOBILE — phone portrait, max simplicity */
+@media(max-width:480px){
+  .nav{padding:0 16px}
+  .nav-brand-name{font-size:13px}
+  .nav-brand img{width:30px;height:30px}
+  .nav-drawer a{padding:15px 16px}
+
+  .hero{padding:68px 16px 48px}
+  .hero-eyebrow{font-size:10px;padding:5px 12px;letter-spacing:1.5px}
+  .hero-h1{font-size:30px;line-height:1.12}
+  .hero-p{font-size:15px}
+  .hero-btns{flex-direction:column;gap:10px}
+  .btn-red,.btn-outline{width:100%;padding:15px 16px;font-size:14px}
+  .hero-stats{gap:20px}
+  .hs-num{font-size:24px}
+
+  .strip{padding:12px 16px;gap:10px}
+  .strip-item{font-size:10px;letter-spacing:1px}
+
+  .section{padding:52px 16px}
+  .sec-hd{margin-bottom:28px}
+  .sec-h2{font-size:26px}
+  .sec-p{font-size:14px}
+
+  .srv-grid{grid-template-columns:1fr;gap:16px}
+  .srv-card{padding:22px 18px}
+  .srv-title{font-size:17px}
+
+  .why-layout{gap:32px}
+  .stat-cards{grid-template-columns:1fr 1fr;gap:10px}
+  .sc-num{font-size:26px}
+  .sc-num.sm{font-size:14px}
+  .stat-card{padding:16px 10px}
+
+  .cov-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .cov-card{padding:20px 12px}
+  .cov-name{font-size:14px}
+
+  .contact-layout{gap:28px}
+  .c-card{padding:22px 16px}
+  .c-card-phone{font-size:22px}
+
+  .foot-top{gap:12px}
+  .foot-nav{gap:10px}
+  .foot-copy{font-size:10px}
+}
+
+/* VERY SMALL — 360px and below */
+@media(max-width:360px){
+  .hero-h1{font-size:26px}
+  .strip-item:nth-child(n+4){display:none}
+  .cov-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- FLOATING WHATSAPP -->
+<a class="fab-wa" href="https://wa.me/2348067503812?text=Hello%20TONEOWORLD%20ENGINEERING%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- NAV -->
+<nav class="nav">
+  <a class="nav-brand" href="#">
+    <img src="data:image/jpeg;base64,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" alt="TONEOWORLD Logo">
+    <div>
+      <div class="nav-brand-name">TONEO<span>WORLD</span></div>
+      <div class="nav-brand-tag">Engineering</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why-us">Why Us</a></li>
+    <li><a href="#coverage">Coverage</a></li>
+    <li><a href="#contact" class="nav-quote">Get a Quote</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hbtn" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="nav-drawer" id="drawer">
+  <a href="#services" class="dl">Services</a>
+  <a href="#why-us" class="dl">Why Us</a>
+  <a href="#coverage" class="dl">Coverage</a>
+  <a href="#contact" class="dl drawer-cta">Get a Free Quote</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-layout">
+    <div>
+      <div class="hero-eyebrow">⚡ Nigeria's Energy &amp; Metal Engineering Experts</div>
+      <h1 class="hero-h1">Power Your World.<br/><em>Build to Last.</em></h1>
+      <p class="hero-p">Premium solar energy, inverter solutions, and expert metal fabrication for homes, businesses, and construction. Serving all of Nigeria and beyond from Alaba, Lagos and Awka, Anambra.</p>
+      <div class="hero-btns">
+        <a class="btn-red" href="https://wa.me/2348067503812?text=Hello%20TONEOWORLD%2C%20I%20want%20to%20enquire." target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp Us Now
+        </a>
+        <a class="btn-outline" href="tel:+2348067503812">📞 Call Directly</a>
+      </div>
+      <div class="hero-rule"></div>
+      <div class="hero-stats">
+        <div><div class="hs-num">24/7</div><div class="hs-lbl">Available</div></div>
+        <div><div class="hs-num">3</div><div class="hs-lbl">Services</div></div>
+        <div><div class="hs-num">🌍</div><div class="hs-lbl">Nigeria + Beyond</div></div>
+      </div>
+    </div>
+    <div class="hero-logo-panel">
+      <div class="hero-logo-wrap">
+        <div class="ring ring-1"></div>
+        <div class="ring ring-2"></div>
+        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5Ojf/2wBDAQoKCg0MDRoPDxo3JR8lNzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzf/wAARCADIAKQDASIAAhEBAxEB/8QAHAAAAQUBAQEAAAAAAAAAAAAAAgADBAUGAQcI/8QAPRAAAQMCAwUGBAUBBwUAAAAAAQACAwQRBSExBhJBUWETInGBkaEUMrHwFSNCYsEHM1JyktHh8SVDgrLC/8QAGwEBAAIDAQEAAAAAAAAAAAAAAAEFAgMEBgf/xAApEQACAgICAwABAQkAAAAAAAAAAQIDBBESMQUhQRMiBiMyQlFhkaGx/9oADAMBAAIRAxEAPwDUhEB93Qtz4o266rIgNg+7pwW439U2E43w9kAYRD7ugFuFkY8kAY8kYQBEOv0UkBjwRjwQC3JE1QSGLoh4BCEQ6IAx5LoTQkYZCwObvtAJbfMBOD7zQBt00RhNghODRAEEYQN5IwgCC6L30Q5IgpIHG6JJM0SUEmMCNt+CFp6j0KMD7shATfAhOAePmm2+CMX5D0QBg21KNueibDh4I29D7qQGL9EYHRAPvNGNNVBIQy4IwmwR0QSzhguSAgJG9YZkKhx7aemwpm4129M47rQ3Ml3Jo4nmdBx5Kl2n2rjoY9yI70jx3GA5u69G9dTw5rETUlbWSxVNZITVVT2wxRjLcactOGtrdeawc1vSOmvHk485dHruysstRg8NVOxjJJ7yHdJNwSbEk5k2tn9FcjxUajibT0sUDMmRsDQOgFgpAWZzvsNqMIGox0QgIHqnBmmwjH3mhAQRhAEY80A4wZapJMOSSbMjFMvzTjb8igaU4PNCA2joiAPRcFkQ8UASIE5a+i4F0WQBtuiLrcUxJNHE0l7wAOJKqmY5T1VeaKle172tLnvfIGRxtGpc46LJRb6IbSLSoqWRsJc4C3MrC7T7U9lI6lpLST3tu2uG/wCLmf2+vJXu1Yko6KN7KmCWR7XWMIdk64aMyf3DhwWKioKWGomlpg4gP3Rvm5bkD/K0WzcXxRZYOKrIu2XtL4N4dQPdMauucZah53u8bkHmeqvNn6f4/a6ljIuykjdK7xOn1amIGkAEoMExOXC5pK2CPelragwxk2A3WDS5y1cPRRTDlJRibMuxxg5yPV8hxXR4hZ2h2jkdUNp6+jfDK5he24A3mjUg3IPqr6lqYKpu9BIHdOIXTKEo9lSpJ9D7UYH3ZA0Jxp8VgSGEQXAUQUg6ES4PBEPNQQGzRJdZpr7JIZGKZ0TguOfom2gfYTgtwHshAbU4CbJseC6XNbqLIBwuAGaqcax2lwqnMkzs+DQcyouPY3FQQPdfMDmvM6mpqccqnSTb5YDdoHHourGxna9vo1WWKCJ2M7TV+LSHs5DDTg8PvMqrLpXMc1s0oY4d4PeTvcU82leBvTN3QMmt++CTmEuAAuTkAB7K8jVCuOkissvcmXmz4d+GiF7nAGoLgHXyDW3PvupYC4zxyu1vK6yJ4NHQPex0jrMe4F4s7vvNr9bMCe2ThHZAc3ryGZPlfJnu/G1OGFH/ACTalpgpZX8Q0keOg+q2WBbMQV2wtPQVTGtkl/PD3Rh248m4NvY9FmcUi7eqpaRmk0rWm3Lj9fZerxiKlo955DIYmXJOjQAsqG09o4PI64qP9TBbRmHD8GpIcRoJafEIHB1CaORzmuectxr7G2VsnA5ZC6z1O7EKCBlfHUs3ZWNfukdk1jibEO3rZ31cwEcwLr0DFNpsFEXw1U4uM5DWwzRua59zYd229bPWyzmJVGF0mJ0+JzVcETKSiMbcPdE/ffvXsYt7S9/mzzVjVPa46KWcXF72W+B4xJVU7hXR9jNG8skB1BBtc9OoyV43zXm+1tdVYRhlFjuylTLFQVhcx0bow7c6d69sw7L0yWq2HxpmO4I2djohNH3ZomOzYfDgDy4LGypqPNdGcZb9GhF+RTg8E0E4FzmYY8F0HohBXQgHmHLQpIWHLRJBsxg8PZG0HkE0087JxpACkBF1hnZVeKV/YsIb8x0zT1bUtY02KxuOVxEUrgc/lbnxP+31WUIOclFGLelspsYqnYhVu714I73PAn7/AIXMEka2aVjm2D2jd6W4eaYI7KJrAAS4XdfijbHukBhsQb+a9BVUow4lTfc+RJqnXkP0Wz2Q2ZjgoGY3WtvUOYX00bvlYLZPI4nlyWJkJc27xmdV67idRHT4NG6NhZG2Flmng0NBt6BcufY64KMfpOBBWTbZ5njB7KjdDe/5ojB5hgAPuD6qw2YFoXdCqHF5974SNx7+4XvHVxv/AKq92WdvMflZoOZ4BeUntz2z6VBKNCgvhYRYjT0GOmqr9409LFvNAaTvSE6ehTWI7XY/tA4soWGhpc/zXfN4jl5eqsa2KlrXMqGMje1gLW7ubQb5nqeqhVpbBA+V2TWtJPgFurb6KvLhDSlx/UZaKI0mI1UzpnzSQR9+WQ5uleLD0Fz5K+q8GxP8JgxrF6d89GB2ZifIWSxRk5PBN8rnK9/CyutiNk6PGcAFfizJHOqZzKAyQtuNAD0t9Vtcfwr8YwSbCo5/hmyhrN8M3rNBGVvAWVpj3KuKS+v2eeya3Ob38MttXDQUWyNXgdJVOdI6A1jJal4cJbPG8A7LvX0AWT/o92jdp6gxuLYXUzg9mdibi30KzWNOIrJYO3fNFTyOjiMjr90G38L07+k2E00WA/iL6eI1ck8gZMW3cGCzbA8BkV22R/DQ9vezTB8pL+xuHtDTcaFdy5KPW1kNFCJKg7rDIxgPIuIA+qfzGSqzoCCL0QDyReigDrDloPRJcYcuCSAxYJ8fJcmlLG8EtOih1clmnNSCrxSpNisfiLjLUQRk5ZvKvcWlsx2fBZ2qN65wvo0ALtwY7s2aMiXGBy29Nc6DMhPRM3rcyUDHbwN887X4qZTxk3LDvWGQGqu16RQ3S2w6KFktfTRPv2b5mNNm7xsSBotbjVd2mzTGukc+SoD+846b0u77Am3gsgS6NzXtyewgjLQhaB2AVuI4NS9u8Mh7Nrmlr8y27nWy0zd7Kt8lHcdnd4mzVvsxtRIKqufLE3tcgGgaADipRlnjpZe0qH3ja1zYmN/LuTlfnoTpwTcmJNpars8PpoZKaPIOeCN8jiLafVWreyxCJ1QyMxxvaXFrtbA7o/8AtUF+LKqHOf09xg+Ujfeqq+l2XmEVMMWH0tC82mEYJJ4uOZ+qZx5pnZHQR/PUvEQ89VT1MwE7nuNi3PwSfiMsvZ18T3RzQsAY4ah7tSPAA+q1YydslBfTd5NRog7ZfPZ7RQ0jsNwqGio2Rl0UYDRISG+dgSs3Q7eYZJM+CseIqlry1oha+Vslj+nK/kQvNTite2vdiXxLn1d94ySd6552OSVFtBV0OL/ibI6cyOBbLGIQGSNOoI4X5hehj49pPfs8O89Saa9FXtB8MMYrRRPElP2zjG4NIBBN9DmnotqcXo9nn4NRyuip3yF5kbcPAOrAeAJzPFV1W68jnNG40m4aDkL8FBmN2Ak3zKtHVFwSl70IWMv8Lx/Hp2voH4hLUUbYu9FIQ8sYHAhwJzyJGetl7vhVWK7DaWqBv20TXHxtn73Xzfh+IVWE1DKyikDJRG5hu0EFrgWkEHXJe8f0/k7TZSjBN93eA8L3/lVOfWo6aR11M0Y6Lq4uhVpuHGaapJMOSSAxbjYcFWVrsirJ7RbiFVVoyOqkGbxU3a7NUNR/bPLdRbLpZXuJi4OqoqsESNdwewEffku/x7/W0cuWtwOxSN3W+ZVhSTtjG9kc1VNcCRvDzCkx/KN072fmrrW0UdkCxnnE7wGiw6rRbK4/BTUk2G4nKY4HAiGWxO5vag+tx5rJxOsc8rBdcRZabqY2R4sxqtlTPki4xPZA4XTOlrMQgYC4MhDWFxkJ6cPdQaxzaCilp2EO3HMga61r7ozPqXK9w/EaXFMJ/wCsMZNNQSNELz8xbYnP/KfQLH4vUEx0rX/M8Omf4uN/5K855Kc2uEvh7b9na4KbtiuztY90gBv/AGhzty4p1weGRQMa5zg3tHgDTe0vyytrzTNJB8VSVNQ6ZkUVPELucRcuP6QOJKqq2vqK+RrZp3Puf7NndaAOfP7zXNhWfglz1tlt5up5cFXvS37L2kZTyTFk8zntAJd2AuABmbu05DK+oUGe5c7djc0E5CxNkcbRBSNbo+YBxH91n6R5/MfEKNI852J9V6fDdkofksfZ4TLhVXb+Otel/wBGqljycmO0H6eihSseY8xbvcSAp7aKpq37scbrcXOyAT52eLmNAqBvX73cyt0XTKyMe2Z1RIGHUZxCrp6OORgdITd2dmgZknyHBe7bANjj2cbHEwtayomaLm5IDyB7Aei8s2b2YfLtBhnZTSsjEzndqYg7dcwb3HLLLXmF7dQ08NLTNhgZusGeQ1PEnqVU51ilqKO6pPskiy7bxXAUQVabR2Md1JcZpxSQkxUgyvxVZWMyOStHkkaD1UCrblkB6qSDM4hHcFUlS3fowf1QPLT/AITmPcH1WmrIr3NlQSgRTuDsmSDdceXI+RW2izhYmYWR5RaKh1xY8LmxTjX90eKbeHRyPYRYt4HkpVFStmbvy9xt8t3ivQqa1sppwe9HY5TYi98tCifIC3LXop3w8Tm7jWN0yLciqupaYXuY7h7opqRplVofw8lxqnAkfliIW5vIb/67ygYs91TiEjYm7wZZnQW/3KvYaSWemg/C4zK18guZCAGlrLG9uG893onH4H8HBvzOE0rni9xZjc7k7vHK+q8xn7suZ7LxFlePQk+2Zeen7GJvaSNc8/pbnYc7o8LpWOcZZx+VYucNO4OH/kbBG6Nj6lsTxYEdrIf7oIvZTcQjkp2RRPidGZWtlIcLd0/KPIX8yVpwKHdaovr6WXl8uNOO5x76QxLI+V7pHWLnG5sQpmDU2/I6eVoIZkzMaqqeSNVa4LMDTPjGrHXPgV6yz9Nfo8JUty2yyeSOI9VHe9/dbE0vkcbNa1pJJ4ADiuPL5ZGRRNLpJHBjGjUk5L0rAdm6LB445pQJ65ouZjowkWIaOHjqq621Vr2WEIOXRVsq8Uw2gwnDaPDailMkgFTNK0Wc85kNPXnboNFvGiwAvoqs0zKytpqiQX+FcXMHDeIsPQK1aq6c+R0JNBhdC4F0LWSOs04pJM0SQkxN/D1TE7Q5uVipAI0/0QSN5KQUdXFrcDyVFiFOHA2C1VVETewCqKqC97/RAZGqjLmh9ryRixF/mbz8khK4UwEbhvBosOKsqymLX77ciNCFWT05mG7EA2QG4bwPMBWOLkbShI5L6f5kKnxIhwbK2x0TNdP2kxe0ktNrKJIXsPeBtydnZO080YY+OUZHNqsVrtHDKLPQNiq6GswZtICBPTXD28XNJJDv4RbVDsMLlcMiW7rbc3ENH1KhbCYcaWKWvlFjUNDYh+y97+Z+iLbSqHZRQ8O1DiBx3G3t/mcFRZaipy0XOFyfFMo9nML/ABbHsxeBrg+Y8N0fK3z/AIWn252era5zK+iAmELBH8PGzvhtybjnbkpeyGG/hWFtZKAKiU78vQ8vJWOL47R4LSfEVshDSd1jGC7nnkAscXlVJOPZtzrFkPT6R45UTNBLHb4c02ILLEdNVLwSRokn7zsmC/qmdpsTjxnGJq+ClbTNkA7pcLuI/U7hcpjBS81Mjbt3C3vG97Zr0EpN1+yqjWov0ehf097KXFquZ8Yc+GEdmTnukmxI8sluTMXPDG5kmwHNeQ4fTVNVXshopJY942kkjcRut8tTyC9ewPD20lNGLfIwNaCbkAdVTZSXPezrq60WdNEIog3U6k8ypITbUYK5DaGL21RBCCF0IB5lrJLjDkkgMWPNERkgv93RXHUeakDEsYIKgVEAsclbFt+JTUkNxfM+CgGZqqXXK6p6qj4gWK2FRT34H0VbPS3vkhBkpoWyXE4LXH/uNF7+I4+KaocMZJiEAnMZg38yDk4Dh5rRT0VyclAmw+5NhZdEMmcVo1yqjL2W0u0NDSSNjMlw0hpETLhgVViVew1lJis8bpIIm9pHH8pke9xI14BoaT5KIyhE1VHA+1nuDSbZgFSMWHxkwjaHiGAdnCGkWsMr6dB6KP3Ta/2Zxc47aG6zazFKmo36aUUsdhaNgDvchV9ZDLjU/bVlRLLLawO9oOQGgU2Gjbu2c2Zx/wAQaPYKXTUc4NmAtbyJuulX1w/hNXCT7MbXUfw9X2HaNfkLBmZHQjmr/Z3AqmV2bS0PsNNB05nqtTh+Ab8ge5gv0aB9FscLwqOBgyF1jZnTlHijKNSQxs3gcVDC0BoBHT3WlaLDVNsaGtsPZOjzXE237Zt0GEQ1QXXR0UAcB6owmgc0QP3dAPx6JLkfypIDFg9fdFvcL+ybB6+6NrtNFIHG6aorAoAc80YN+igDb4geBUaSnBU9ovqbpFgv8p9EBTSUfQqHUUlmnJaMxg8ExJS77rWQGTbhpe/eLeKlR4Z+1aRlEBbuqQykHJAZ6HCs/lVlS4W0EXCtmQBuoUhjAOAQDVLSNjGTVMYLLjfBGChIQRBACEQIQBjzRA+KAWRBAOD7zXQgGq6hBIZpmEkMXy+aSAxG8eVvJd3s9Vy37Qui11JA40+vgnW36pkZDSyNtv2oSPA80TSPspsaZW8kQJGigDmqMNHRNtOf+6cafu6AMBG0dLJsEck40jogHBbmjFhr9U2COQRB3QDzQDjTyIRX+wmwboghIY0RNtyQXRA24hAODLgEYKaCMHwQBhEEAPgu3HRCB+M93TjzSQx/KkhJiW26eSIJJKTEMX5eycFxqkkgDab/APCIJJKAE0pwHl9EklJI6zojF7JJKAdzH/K6Dnr7pJKQG05aowUklACB5FFfr7JJISEPvJGCkkgCBPNEPFJJCB2P5eCSSSA//9k=" alt="TONEOWORLD Globe and Bolt Logo">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="strip">
+  <div class="strip-item"><div class="strip-dot"></div>Certified Installers</div>
+  <div class="strip-item"><div class="strip-dot"></div>Quality Guaranteed</div>
+  <div class="strip-item"><div class="strip-dot"></div>Nationwide Service</div>
+  <div class="strip-item"><div class="strip-dot"></div>International Coverage</div>
+  <div class="strip-item"><div class="strip-dot"></div>24/7 Support</div>
+</div>
+
+<!-- SERVICES -->
+<section class="section srv-section" id="services">
+  <div class="section-inner">
+    <div class="sec-hd reveal">
+      <div class="sec-label sec-label-blue">What We Do</div>
+      <h2 class="sec-h2">Three specialisations.<br/>One standard of excellence.</h2>
+      <p class="sec-p" style="color:var(--mid)">From complete solar installations to precision metal fabrication, every project is backed by engineering expertise and a commitment to lasting quality.</p>
+    </div>
+    <div class="srv-grid">
+      <div class="srv-card srv-card-solar reveal">
+        <div class="srv-n">01</div>
+        <div class="srv-icon srv-icon-solar">☀️</div>
+        <h3 class="srv-title">Solar Panel Systems</h3>
+        <p class="srv-body">Complete solar energy solutions from site assessment to full installation. We help homes and businesses break free from grid dependency.</p>
+        <ul class="srv-list">
+          <li>On-grid and off-grid systems</li>
+          <li>Supply from trusted panel brands</li>
+          <li>Professional installation and wiring</li>
+          <li>Ongoing maintenance and support</li>
+        </ul>
+      </div>
+      <div class="srv-card srv-card-inv reveal reveal-d1">
+        <div class="srv-n">02</div>
+        <div class="srv-icon srv-icon-inv">⚡</div>
+        <h3 class="srv-title">Inverter Systems</h3>
+        <p class="srv-body">Reliable power backup and energy management for uninterrupted electricity. All capacities supplied, configured, and maintained.</p>
+        <ul class="srv-list">
+          <li>Wide range of inverter brands</li>
+          <li>Battery backup configuration</li>
+          <li>Solar and battery integration</li>
+          <li>24/7 technical support</li>
+        </ul>
+      </div>
+      <div class="srv-card srv-card-metal reveal reveal-d2">
+        <div class="srv-n">03</div>
+        <div class="srv-icon srv-icon-metal">🔩</div>
+        <h3 class="srv-title">Metal Works</h3>
+        <p class="srv-body">Precision fabrication and structural steel for construction and industrial projects. Built to spec, built to last.</p>
+        <ul class="srv-list">
+          <li>Steel gates, doors and railings</li>
+          <li>Roofing and structural steel</li>
+          <li>Custom fabrication and welding</li>
+          <li>Construction support metalwork</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section why-section" id="why-us">
+  <div class="section-inner">
+    <div class="why-layout">
+      <div class="reveal">
+        <div class="sec-label sec-label-lt">Why TONEOWORLD</div>
+        <h2 class="sec-h2">The standard you deserve, consistently delivered.</h2>
+        <p class="sec-p">We engineer solutions, not just sell products. Every job is backed by real expertise and a long-term commitment to your satisfaction.</p>
+        <div class="why-pts">
+          <div class="why-pt">
+            <div class="why-pt-icon">🏆</div>
+            <div><div class="why-pt-title">Certified and Experienced</div><p class="why-pt-body">Deep hands-on expertise on every project, regardless of scale or location.</p></div>
+          </div>
+          <div class="why-pt">
+            <div class="why-pt-icon">⚡</div>
+            <div><div class="why-pt-title">Always Available</div><p class="why-pt-body">24 hours, 7 days a week. Phone or WhatsApp, we respond fast.</p></div>
+          </div>
+          <div class="why-pt">
+            <div class="why-pt-icon">🌍</div>
+            <div><div class="why-pt-title">Nationwide and International</div><p class="why-pt-body">Bases in Lagos and Anambra, serving all Nigerian states and neighbouring countries.</p></div>
+          </div>
+          <div class="why-pt">
+            <div class="why-pt-icon">💎</div>
+            <div><div class="why-pt-title">Quality You Can Trust</div><p class="why-pt-body">Premium products, industry best practices, built to perform for years.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="stat-cards reveal reveal-d1">
+        <div class="stat-card"><div class="sc-num">24/7</div><div class="sc-lbl">Always Available</div></div>
+        <div class="stat-card"><div class="sc-num">100%</div><div class="sc-lbl">Quality Assured</div></div>
+        <div class="stat-card"><div class="sc-num">3+</div><div class="sc-lbl">Specialisations</div></div>
+        <div class="stat-card"><div class="sc-num">🌍</div><div class="sc-lbl">International Reach</div></div>
+        <div class="stat-card full"><div class="sc-num sm">Alaba, Lagos &amp; Awka, Anambra</div><div class="sc-lbl">Primary Service Bases</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COVERAGE -->
+<section class="section cov-section" id="coverage">
+  <div class="section-inner">
+    <div class="sec-hd reveal">
+      <div class="sec-label sec-label-blue">Service Coverage</div>
+      <h2 class="sec-h2">We come to you.</h2>
+      <p class="sec-p" style="color:var(--mid)">Wherever you are in Nigeria or beyond, TONEOWORLD ENGINEERING delivers quality service to your location.</p>
+    </div>
+    <div class="cov-grid">
+      <div class="cov-card primary-loc reveal"><span class="cov-flag">🏙️</span><div class="cov-name">Alaba, Lagos</div><div class="cov-tag">Primary Base</div></div>
+      <div class="cov-card primary-loc reveal reveal-d1"><span class="cov-flag">🏛️</span><div class="cov-name">Awka, Anambra</div><div class="cov-tag">Primary Base</div></div>
+      <div class="cov-card reveal reveal-d1"><span class="cov-flag">🇳🇬</span><div class="cov-name">All Nigerian States</div><div class="cov-tag">Nationwide</div></div>
+      <div class="cov-card reveal reveal-d2"><span class="cov-flag">🌍</span><div class="cov-name">Neighbouring Countries</div><div class="cov-tag">International</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact-section" id="contact" style="position:relative;overflow:hidden">
+  <div class="contact-glow"></div>
+  <div class="section-inner">
+    <div class="contact-layout">
+      <div class="reveal">
+        <div class="sec-label sec-label-lt">Get in Touch</div>
+        <h2 class="sec-h2">Ready to get started?</h2>
+        <p class="sec-p">Reach out today. We respond fast, quote free, and show up ready to deliver anywhere in Nigeria or beyond.</p>
+        <div class="contact-items">
+          <div class="ci">
+            <div class="ci-icon">📱</div>
+            <div><div class="ci-lbl">Phone and WhatsApp</div><div class="ci-val"><a href="tel:+2348067503812">+234 806 750 3812</a></div></div>
+          </div>
+          <div class="ci">
+            <div class="ci-icon">📍</div>
+            <div><div class="ci-lbl">Our Locations</div><div class="ci-val">Alaba, Lagos &amp; Awka, Anambra</div></div>
+          </div>
+          <div class="ci">
+            <div class="ci-icon">🕐</div>
+            <div><div class="ci-lbl">Availability</div><div class="ci-val" style="color:var(--green)">24 Hours, 7 Days a Week</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="c-card reveal reveal-d1">
+        <img class="c-card-logo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5Ojf/2wBDAQoKCg0MDRoPDxo3JR8lNzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzf/wAARCADIAKQDASIAAhEBAxEB/8QAHAAAAQUBAQEAAAAAAAAAAAAAAgADBAUGAQcI/8QAPRAAAQMCAwUGBAUBBwUAAAAAAQACAwQRBSExBhJBUWETInGBkaEUMrHwFSNCYsEHM1JyktHh8SVDgrLC/8QAGwEBAAIDAQEAAAAAAAAAAAAAAAEFAgMEBgf/xAApEQACAgICAwABAQkAAAAAAAAAAQIDBBESMQUhQRMiBiMyQlFhkaGx/9oADAMBAAIRAxEAPwDUhEB93Qtz4o266rIgNg+7pwW439U2E43w9kAYRD7ugFuFkY8kAY8kYQBEOv0UkBjwRjwQC3JE1QSGLoh4BCEQ6IAx5LoTQkYZCwObvtAJbfMBOD7zQBt00RhNghODRAEEYQN5IwgCC6L30Q5IgpIHG6JJM0SUEmMCNt+CFp6j0KMD7shATfAhOAePmm2+CMX5D0QBg21KNueibDh4I29D7qQGL9EYHRAPvNGNNVBIQy4IwmwR0QSzhguSAgJG9YZkKhx7aemwpm4129M47rQ3Ml3Jo4nmdBx5Kl2n2rjoY9yI70jx3GA5u69G9dTw5rETUlbWSxVNZITVVT2wxRjLcactOGtrdeawc1vSOmvHk485dHruysstRg8NVOxjJJ7yHdJNwSbEk5k2tn9FcjxUajibT0sUDMmRsDQOgFgpAWZzvsNqMIGox0QgIHqnBmmwjH3mhAQRhAEY80A4wZapJMOSSbMjFMvzTjb8igaU4PNCA2joiAPRcFkQ8UASIE5a+i4F0WQBtuiLrcUxJNHE0l7wAOJKqmY5T1VeaKle172tLnvfIGRxtGpc46LJRb6IbSLSoqWRsJc4C3MrC7T7U9lI6lpLST3tu2uG/wCLmf2+vJXu1Yko6KN7KmCWR7XWMIdk64aMyf3DhwWKioKWGomlpg4gP3Rvm5bkD/K0WzcXxRZYOKrIu2XtL4N4dQPdMauucZah53u8bkHmeqvNn6f4/a6ljIuykjdK7xOn1amIGkAEoMExOXC5pK2CPelragwxk2A3WDS5y1cPRRTDlJRibMuxxg5yPV8hxXR4hZ2h2jkdUNp6+jfDK5he24A3mjUg3IPqr6lqYKpu9BIHdOIXTKEo9lSpJ9D7UYH3ZA0Jxp8VgSGEQXAUQUg6ES4PBEPNQQGzRJdZpr7JIZGKZ0TguOfom2gfYTgtwHshAbU4CbJseC6XNbqLIBwuAGaqcax2lwqnMkzs+DQcyouPY3FQQPdfMDmvM6mpqccqnSTb5YDdoHHourGxna9vo1WWKCJ2M7TV+LSHs5DDTg8PvMqrLpXMc1s0oY4d4PeTvcU82leBvTN3QMmt++CTmEuAAuTkAB7K8jVCuOkissvcmXmz4d+GiF7nAGoLgHXyDW3PvupYC4zxyu1vK6yJ4NHQPex0jrMe4F4s7vvNr9bMCe2ThHZAc3ryGZPlfJnu/G1OGFH/ACTalpgpZX8Q0keOg+q2WBbMQV2wtPQVTGtkl/PD3Rh248m4NvY9FmcUi7eqpaRmk0rWm3Lj9fZerxiKlo955DIYmXJOjQAsqG09o4PI64qP9TBbRmHD8GpIcRoJafEIHB1CaORzmuectxr7G2VsnA5ZC6z1O7EKCBlfHUs3ZWNfukdk1jibEO3rZ31cwEcwLr0DFNpsFEXw1U4uM5DWwzRua59zYd229bPWyzmJVGF0mJ0+JzVcETKSiMbcPdE/ffvXsYt7S9/mzzVjVPa46KWcXF72W+B4xJVU7hXR9jNG8skB1BBtc9OoyV43zXm+1tdVYRhlFjuylTLFQVhcx0bow7c6d69sw7L0yWq2HxpmO4I2djohNH3ZomOzYfDgDy4LGypqPNdGcZb9GhF+RTg8E0E4FzmYY8F0HohBXQgHmHLQpIWHLRJBsxg8PZG0HkE0087JxpACkBF1hnZVeKV/YsIb8x0zT1bUtY02KxuOVxEUrgc/lbnxP+31WUIOclFGLelspsYqnYhVu714I73PAn7/AIXMEka2aVjm2D2jd6W4eaYI7KJrAAS4XdfijbHukBhsQb+a9BVUow4lTfc+RJqnXkP0Wz2Q2ZjgoGY3WtvUOYX00bvlYLZPI4nlyWJkJc27xmdV67idRHT4NG6NhZG2Flmng0NBt6BcufY64KMfpOBBWTbZ5njB7KjdDe/5ojB5hgAPuD6qw2YFoXdCqHF5974SNx7+4XvHVxv/AKq92WdvMflZoOZ4BeUntz2z6VBKNCgvhYRYjT0GOmqr9409LFvNAaTvSE6ehTWI7XY/tA4soWGhpc/zXfN4jl5eqsa2KlrXMqGMje1gLW7ubQb5nqeqhVpbBA+V2TWtJPgFurb6KvLhDSlx/UZaKI0mI1UzpnzSQR9+WQ5uleLD0Fz5K+q8GxP8JgxrF6d89GB2ZifIWSxRk5PBN8rnK9/CyutiNk6PGcAFfizJHOqZzKAyQtuNAD0t9Vtcfwr8YwSbCo5/hmyhrN8M3rNBGVvAWVpj3KuKS+v2eeya3Ob38MttXDQUWyNXgdJVOdI6A1jJal4cJbPG8A7LvX0AWT/o92jdp6gxuLYXUzg9mdibi30KzWNOIrJYO3fNFTyOjiMjr90G38L07+k2E00WA/iL6eI1ck8gZMW3cGCzbA8BkV22R/DQ9vezTB8pL+xuHtDTcaFdy5KPW1kNFCJKg7rDIxgPIuIA+qfzGSqzoCCL0QDyReigDrDloPRJcYcuCSAxYJ8fJcmlLG8EtOih1clmnNSCrxSpNisfiLjLUQRk5ZvKvcWlsx2fBZ2qN65wvo0ALtwY7s2aMiXGBy29Nc6DMhPRM3rcyUDHbwN887X4qZTxk3LDvWGQGqu16RQ3S2w6KFktfTRPv2b5mNNm7xsSBotbjVd2mzTGukc+SoD+846b0u77Am3gsgS6NzXtyewgjLQhaB2AVuI4NS9u8Mh7Nrmlr8y27nWy0zd7Kt8lHcdnd4mzVvsxtRIKqufLE3tcgGgaADipRlnjpZe0qH3ja1zYmN/LuTlfnoTpwTcmJNpars8PpoZKaPIOeCN8jiLafVWreyxCJ1QyMxxvaXFrtbA7o/8AtUF+LKqHOf09xg+Ujfeqq+l2XmEVMMWH0tC82mEYJJ4uOZ+qZx5pnZHQR/PUvEQ89VT1MwE7nuNi3PwSfiMsvZ18T3RzQsAY4ah7tSPAA+q1YydslBfTd5NRog7ZfPZ7RQ0jsNwqGio2Rl0UYDRISG+dgSs3Q7eYZJM+CseIqlry1oha+Vslj+nK/kQvNTite2vdiXxLn1d94ySd6552OSVFtBV0OL/ibI6cyOBbLGIQGSNOoI4X5hehj49pPfs8O89Saa9FXtB8MMYrRRPElP2zjG4NIBBN9DmnotqcXo9nn4NRyuip3yF5kbcPAOrAeAJzPFV1W68jnNG40m4aDkL8FBmN2Ak3zKtHVFwSl70IWMv8Lx/Hp2voH4hLUUbYu9FIQ8sYHAhwJzyJGetl7vhVWK7DaWqBv20TXHxtn73Xzfh+IVWE1DKyikDJRG5hu0EFrgWkEHXJe8f0/k7TZSjBN93eA8L3/lVOfWo6aR11M0Y6Lq4uhVpuHGaapJMOSSAxbjYcFWVrsirJ7RbiFVVoyOqkGbxU3a7NUNR/bPLdRbLpZXuJi4OqoqsESNdwewEffku/x7/W0cuWtwOxSN3W+ZVhSTtjG9kc1VNcCRvDzCkx/KN072fmrrW0UdkCxnnE7wGiw6rRbK4/BTUk2G4nKY4HAiGWxO5vag+tx5rJxOsc8rBdcRZabqY2R4sxqtlTPki4xPZA4XTOlrMQgYC4MhDWFxkJ6cPdQaxzaCilp2EO3HMga61r7ozPqXK9w/EaXFMJ/wCsMZNNQSNELz8xbYnP/KfQLH4vUEx0rX/M8Omf4uN/5K855Kc2uEvh7b9na4KbtiuztY90gBv/AGhzty4p1weGRQMa5zg3tHgDTe0vyytrzTNJB8VSVNQ6ZkUVPELucRcuP6QOJKqq2vqK+RrZp3Puf7NndaAOfP7zXNhWfglz1tlt5up5cFXvS37L2kZTyTFk8zntAJd2AuABmbu05DK+oUGe5c7djc0E5CxNkcbRBSNbo+YBxH91n6R5/MfEKNI852J9V6fDdkofksfZ4TLhVXb+Otel/wBGqljycmO0H6eihSseY8xbvcSAp7aKpq37scbrcXOyAT52eLmNAqBvX73cyt0XTKyMe2Z1RIGHUZxCrp6OORgdITd2dmgZknyHBe7bANjj2cbHEwtayomaLm5IDyB7Aei8s2b2YfLtBhnZTSsjEzndqYg7dcwb3HLLLXmF7dQ08NLTNhgZusGeQ1PEnqVU51ilqKO6pPskiy7bxXAUQVabR2Md1JcZpxSQkxUgyvxVZWMyOStHkkaD1UCrblkB6qSDM4hHcFUlS3fowf1QPLT/AITmPcH1WmrIr3NlQSgRTuDsmSDdceXI+RW2izhYmYWR5RaKh1xY8LmxTjX90eKbeHRyPYRYt4HkpVFStmbvy9xt8t3ivQqa1sppwe9HY5TYi98tCifIC3LXop3w8Tm7jWN0yLciqupaYXuY7h7opqRplVofw8lxqnAkfliIW5vIb/67ygYs91TiEjYm7wZZnQW/3KvYaSWemg/C4zK18guZCAGlrLG9uG893onH4H8HBvzOE0rni9xZjc7k7vHK+q8xn7suZ7LxFlePQk+2Zeen7GJvaSNc8/pbnYc7o8LpWOcZZx+VYucNO4OH/kbBG6Nj6lsTxYEdrIf7oIvZTcQjkp2RRPidGZWtlIcLd0/KPIX8yVpwKHdaovr6WXl8uNOO5x76QxLI+V7pHWLnG5sQpmDU2/I6eVoIZkzMaqqeSNVa4LMDTPjGrHXPgV6yz9Nfo8JUty2yyeSOI9VHe9/dbE0vkcbNa1pJJ4ADiuPL5ZGRRNLpJHBjGjUk5L0rAdm6LB445pQJ65ouZjowkWIaOHjqq621Vr2WEIOXRVsq8Uw2gwnDaPDailMkgFTNK0Wc85kNPXnboNFvGiwAvoqs0zKytpqiQX+FcXMHDeIsPQK1aq6c+R0JNBhdC4F0LWSOs04pJM0SQkxN/D1TE7Q5uVipAI0/0QSN5KQUdXFrcDyVFiFOHA2C1VVETewCqKqC97/RAZGqjLmh9ryRixF/mbz8khK4UwEbhvBosOKsqymLX77ciNCFWT05mG7EA2QG4bwPMBWOLkbShI5L6f5kKnxIhwbK2x0TNdP2kxe0ktNrKJIXsPeBtydnZO080YY+OUZHNqsVrtHDKLPQNiq6GswZtICBPTXD28XNJJDv4RbVDsMLlcMiW7rbc3ENH1KhbCYcaWKWvlFjUNDYh+y97+Z+iLbSqHZRQ8O1DiBx3G3t/mcFRZaipy0XOFyfFMo9nML/ABbHsxeBrg+Y8N0fK3z/AIWn252era5zK+iAmELBH8PGzvhtybjnbkpeyGG/hWFtZKAKiU78vQ8vJWOL47R4LSfEVshDSd1jGC7nnkAscXlVJOPZtzrFkPT6R45UTNBLHb4c02ILLEdNVLwSRokn7zsmC/qmdpsTjxnGJq+ClbTNkA7pcLuI/U7hcpjBS81Mjbt3C3vG97Zr0EpN1+yqjWov0ehf097KXFquZ8Yc+GEdmTnukmxI8sluTMXPDG5kmwHNeQ4fTVNVXshopJY942kkjcRut8tTyC9ewPD20lNGLfIwNaCbkAdVTZSXPezrq60WdNEIog3U6k8ypITbUYK5DaGL21RBCCF0IB5lrJLjDkkgMWPNERkgv93RXHUeakDEsYIKgVEAsclbFt+JTUkNxfM+CgGZqqXXK6p6qj4gWK2FRT34H0VbPS3vkhBkpoWyXE4LXH/uNF7+I4+KaocMZJiEAnMZg38yDk4Dh5rRT0VyclAmw+5NhZdEMmcVo1yqjL2W0u0NDSSNjMlw0hpETLhgVViVew1lJis8bpIIm9pHH8pke9xI14BoaT5KIyhE1VHA+1nuDSbZgFSMWHxkwjaHiGAdnCGkWsMr6dB6KP3Ta/2Zxc47aG6zazFKmo36aUUsdhaNgDvchV9ZDLjU/bVlRLLLawO9oOQGgU2Gjbu2c2Zx/wAQaPYKXTUc4NmAtbyJuulX1w/hNXCT7MbXUfw9X2HaNfkLBmZHQjmr/Z3AqmV2bS0PsNNB05nqtTh+Ab8ge5gv0aB9FscLwqOBgyF1jZnTlHijKNSQxs3gcVDC0BoBHT3WlaLDVNsaGtsPZOjzXE237Zt0GEQ1QXXR0UAcB6owmgc0QP3dAPx6JLkfypIDFg9fdFvcL+ybB6+6NrtNFIHG6aorAoAc80YN+igDb4geBUaSnBU9ovqbpFgv8p9EBTSUfQqHUUlmnJaMxg8ExJS77rWQGTbhpe/eLeKlR4Z+1aRlEBbuqQykHJAZ6HCs/lVlS4W0EXCtmQBuoUhjAOAQDVLSNjGTVMYLLjfBGChIQRBACEQIQBjzRA+KAWRBAOD7zXQgGq6hBIZpmEkMXy+aSAxG8eVvJd3s9Vy37Qui11JA40+vgnW36pkZDSyNtv2oSPA80TSPspsaZW8kQJGigDmqMNHRNtOf+6cafu6AMBG0dLJsEck40jogHBbmjFhr9U2COQRB3QDzQDjTyIRX+wmwboghIY0RNtyQXRA24hAODLgEYKaCMHwQBhEEAPgu3HRCB+M93TjzSQx/KkhJiW26eSIJJKTEMX5eycFxqkkgDab/APCIJJKAE0pwHl9EklJI6zojF7JJKAdzH/K6Dnr7pJKQG05aowUklACB5FFfr7JJISEPvJGCkkgCBPNEPFJJCB2P5eCSSSA//9k=" alt="TONEOWORLD Logo">
+        <div class="c-card-eyebrow">Reach Us Right Now</div>
+        <div class="c-card-phone"><a href="tel:+2348067503812">+234 806 750 3812</a></div>
+        <div class="avail-pill"><div class="pulse"></div>Available Now</div>
+        <a class="btn-wa" href="https://wa.me/2348067503812?text=Hello%20TONEOWORLD%20ENGINEERING%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Chat on WhatsApp
+        </a>
+        <a class="btn-call" href="tel:+2348067503812">📞 Call Directly</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-top">
+    <div>
+      <div class="foot-brand">
+        <img src="data:image/jpeg;base64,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" alt="Logo">
+        <div class="foot-brand-name">TONEO<span>WORLD</span> ENGINEERING</div>
+      </div>
+      <div class="foot-tagline">Solar Energy · Inverter Systems · Metal Works<br>Alaba, Lagos · Awka, Anambra · Nigeria &amp; Beyond</div>
+    </div>
+    <nav class="foot-nav">
+      <a href="#services">Services</a>
+      <a href="#why-us">About</a>
+      <a href="#coverage">Coverage</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+  <div class="foot-copy">&copy; 2025 TONEOWORLD ENGINEERING. All rights reserved. | +234 806 750 3812</div>
+</footer>
+
+<script>
+(function(){
+  var btn=document.getElementById('hbtn'),drawer=document.getElementById('drawer');
+  btn.addEventListener('click',function(e){e.stopPropagation();drawer.classList.toggle('is-open')});
+  document.querySelectorAll('.dl').forEach(function(a){a.addEventListener('click',function(){drawer.classList.remove('is-open')})});
+  document.addEventListener('click',function(e){if(!drawer.contains(e.target)&&!btn.contains(e.target))drawer.classList.remove('is-open')});
+  var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{threshold:0.08,rootMargin:'0px 0px -24px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>
